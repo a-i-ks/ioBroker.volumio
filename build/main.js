@@ -27,6 +27,7 @@ var import_body_parser = __toESM(require("body-parser"));
 var import_express = __toESM(require("express"));
 var os = __toESM(require("node:os"));
 var import_volumioClientFactory = require("./lib/volumioClientFactory");
+var import_usedResources = require("./lib/usedResources");
 class Volumio extends utils.Adapter {
   volumioClient = null;
   axiosInstance = null;
@@ -157,7 +158,9 @@ class Volumio extends utils.Adapter {
     if (this.config.subscribeToStateChanges && this.config.subscriptionPort && connectionSuccess) {
       this.log.debug(`Starting server on ${this.config.subscriptionPort} for subscription mode ...`);
       try {
-        this.httpServerInstance = this.httpServer.listen(this.config.subscriptionPort).on("error", (error) => {
+        this.httpServerInstance = this.httpServer.listen(this.config.subscriptionPort, () => {
+          void (0, import_usedResources.registerUsedResource)(this, "tcpPort", { port: this.config.subscriptionPort });
+        }).on("error", (error) => {
           if (error.code === "EADDRINUSE") {
             this.log.error(
               `Port ${this.config.subscriptionPort} is already in use. Please choose another one. Subscription mode will not be available.`
