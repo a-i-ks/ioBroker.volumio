@@ -13,6 +13,7 @@ import * as os from 'node:os';
 import type { IVolumioClient, VolumioState } from './lib/volumioClient';
 import { VolumioClientFactory } from './lib/volumioClientFactory';
 import type { ApiMode } from './lib/volumioClientFactory';
+import { registerUsedResource } from './lib/usedResources';
 
 // Extend adapter config interface with new properties
 /* eslint-disable @typescript-eslint/no-namespace */
@@ -190,7 +191,9 @@ class Volumio extends utils.Adapter {
             this.log.debug(`Starting server on ${this.config.subscriptionPort} for subscription mode ...`);
             try {
                 this.httpServerInstance = this.httpServer
-                    .listen(this.config.subscriptionPort)
+                    .listen(this.config.subscriptionPort, () => {
+                        void registerUsedResource(this, 'tcpPort', { port: this.config.subscriptionPort });
+                    })
                     .on('error', (error: any) => {
                         if (error.code === 'EADDRINUSE') {
                             this.log.error(

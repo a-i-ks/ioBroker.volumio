@@ -90,6 +90,9 @@ This adapter uses the official Volumio APIs:
   Placeholder for the next version (at the beginning of the line):
   ### **WORK IN PROGRESS**
 -->
+### **WORK IN PROGRESS**
+* (@GermanBluefox) The used subscription port is reported to js-controller 8, which warns when a port is used twice
+
 ### 0.11.0 (2026-08-18)
 #### 🔧 Improvements
 * Timers are now registered via the adapter (`this.setInterval`/`this.setTimeout`) instead of the global functions, so js-controller can track and clean them up automatically (unload, compact mode)
